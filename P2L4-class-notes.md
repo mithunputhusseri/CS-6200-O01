@@ -393,6 +393,8 @@ flowchart TB
 
 ### Why mask interrupts / signals?
 
+IRQ is interrupt Request
+
 
 | Danger               | Scenario                                                                           |
 | -------------------- | ---------------------------------------------------------------------------------- |
@@ -451,13 +453,13 @@ flowchart TB
 
 
 
-| Optimization                  | Detail                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------ |
-| Preallocate interrupt threads | Partly initialized; avoid full create per IRQ                            |
-| Nested interrupts             | Interrupt thread can itself be pinned by a higher IRQ thread             |
-| Block only when needed        | Full thread separation cost paid mainly on contention                    |
-| `release_interrupt()`         | Continue as a normal high-priority thread; allow IPL to drop             |
-| “Thread level”                | Above this IPL, IRQs are firmware-like (spin only); below → thread model |
+| Optimization                  | Detail                                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| Preallocate interrupt threads | Partly initialized; avoid full create per IRQ                                                 |
+| Nested interrupts             | Interrupt thread can itself be pinned by a higher IRQ thread                                  |
+| Block only when needed        | Full thread separation cost paid mainly on contention                                         |
+| `release_interrupt()`         | Continue as a normal high-priority thread; allow IPL to drop. IPL is interrupt priority level |
+| “Thread level”                | Above this IPL, IRQs are firmware-like (spin only); below → thread model                      |
 
 
 
@@ -592,7 +594,7 @@ flowchart TB
 
 
 
-## 8. Linux: `task_struct`, `clone`, NPTL
+## 8. Linux: `task_struct`, `clone`, NPTL(Native POSIX thread library)
 
 Linux’s main execution abstraction is a **task**.
 
