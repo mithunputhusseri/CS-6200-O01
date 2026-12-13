@@ -110,14 +110,14 @@ Even on a **uniprocessor**, extra threads can improve *responsiveness* even if t
 
 Context-switching threads still costs time. Multi-threading on one CPU is worthwhile when idle time is large compared with two switches (leave the idle thread, run another, later switch back):
 
-\[
+$$
 t_{\text{idle}} \;>\; 2 \cdot t_{\text{ctx\_switch}}
-\]
+$$
 
 | Quantity | Meaning |
 |---|---|
-| \(t_{\text{idle}}\) | Time a thread would sit blocked (I/O, lock, network) |
-| \(t_{\text{ctx\_switch}}\) | Cost to switch **threads** (usually less than a **process** switch) |
+| $t_{\text{idle}}$ | Time a thread would sit blocked (I/O, lock, network) |
+| $t_{\text{ctx\_switch}}$ | Cost to switch **threads** (usually less than a **process** switch) |
 
 ```mermaid
 gantt
@@ -159,7 +159,7 @@ Processes: the OS **prevents** accidental sharing. Threads: the **programmer** m
 
 ## 5. Shared Address Space and Races
 
-Threads \(T_1\) and \(T_2\) use the **same** virtual memory. Concurrent unsynchronized writes to the same object are **data races**.
+Threads $T_1$ and $T_2$ use the **same** virtual memory. Concurrent unsynchronized writes to the same object are **data races**.
 
 Classic list-insert race (lecture + Birrell’s linked-list `LOCK` example):
 
@@ -384,9 +384,9 @@ A single mutex around the *data* is correct but **too restrictive**: readers cou
 
 | `resource_counter` | Meaning |
 |---|---|
-| \(0\) | Free |
-| \(> 0\) | That many readers |
-| \(-1\) | One writer |
+| $0$ | Free |
+| $> 0$ | That many readers |
+| $-1$ | One writer |
 
 ```mermaid
 stateDiagram-v2
@@ -521,7 +521,7 @@ A locks M1;  B locks M2;
 A blocks on M2;  B blocks on M1.
 ```
 
-**Prevention:** a **partial order** on mutexes. For every pair \(\{M_1, M_2\}\), every thread that holds both locks them in the **same** order.
+**Prevention:** a **partial order** on mutexes. For every pair $\{M_1, M_2\}$, every thread that holds both locks them in the **same** order.
 
 ### Condition-variable deadlock
 
@@ -554,7 +554,7 @@ Birrell: deadlock is a **comfortable** bug (the program stops with evidence). Wr
 
 ### Priority inversion (Birrell)
 
-Low-priority \(C\) holds mutex \(M\); medium \(B\) preempts \(C\); high \(A\) blocks on \(M\); \(B\) runs forever. Fix belongs in the **scheduler** (priority inheritance). Raising priority around the lock is a programmer workaround.
+Low-priority $C$ holds mutex $M$; medium $B$ preempts $C$; high $A$ blocks on $M$; $B$ runs forever. Fix belongs in the **scheduler** (priority inheritance). Raising priority around the lock is a programmer workaround.
 
 ---
 
@@ -598,7 +598,7 @@ Birrell’s environment requirement: the OS must **not** stop the whole address 
 |---|---|---|---|
 | **1:1** | Each user thread ↔ one kernel thread | OS sees, schedules, and blocks **one** thread | Every op may be a syscall; OS limits; less portable |
 | **Many:1** | Many user threads → one kernel thread | Portable; cheap user-level switch; no syscall for yield | OS cannot schedule threads of one process on many cores; **one blocking syscall blocks the process** |
-| **Many:many** | \(M\) user threads ↔ \(N\) kernel threads | Mix of both; bound or unbound threads | Needs **coordination** between user and kernel thread managers |
+| **Many:many** | $M$ user threads ↔ $N$ kernel threads | Mix of both; bound or unbound threads | Needs **coordination** between user and kernel thread managers |
 
 ```mermaid
 flowchart LR
@@ -630,9 +630,9 @@ flowchart LR
 | **Boss** | Accept work, assign it |
 | **Worker** | Perform an entire task |
 
-\[
+$$
 \text{Throughput} \approx \frac{1}{\text{boss time per order}}
-\]
+$$
 
 Keep the boss **thin**. Throughput is limited by how fast the boss hands out work.
 
@@ -767,10 +767,10 @@ Know your implementation’s costs: create, keep a blocked thread, context switc
 ## Quick takeaways
 
 1. A **thread** is a sequential flow of control; many threads share one process address space and must **synchronize**.
-2. Threads help **multi-CPU speedup**, **I/O overlap** (\(t_{\text{idle}} > 2 t_{\text{ctx}}\)), **UI / servers**, and **latency hiding** — Birrell’s reasons to use concurrency.
+2. Threads help **multi-CPU speedup**, **I/O overlap** ($t_{\text{idle}} > 2 t_{\text{ctx}}$), **UI / servers**, and **latency hiding** — Birrell’s reasons to use concurrency.
 3. Lecture/`SRC` API: **`Fork` / `Join`**, **mutex** (critical sections, invariants), **condition variables** (`Wait` / `Signal` / `Broadcast`).
 4. Always **`WHILE NOT predicate DO Wait`**. Signal **after** unlocking when possible. `Broadcast` vs `Signal` is mostly performance if the loop is present.
 5. **Readers/writers** use a counter plus conditions so readers can share; watch **spurious wakes**, **starvation**, and **nested-monitor** deadlocks.
 6. A **wait-for cycle** is deadlock; prevent with **lock/resource order**, or detect/recover, or use a coarse mega-lock.
 7. **1:1 / many:1 / many:many** trade OS visibility against portability and blocking behavior.
-8. Patterns: **boss–worker** (throughput \(= 1/\)boss time; queues help), **pipeline** (weakest stage; buffers), **layers** (plus Birrell **up-calls** on the receive path).
+8. Patterns: **boss–worker** (throughput $= 1/$boss time; queues help), **pipeline** (weakest stage; buffers), **layers** (plus Birrell **up-calls** on the receive path).

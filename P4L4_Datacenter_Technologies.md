@@ -215,9 +215,9 @@ IaaS gives you virtual resources. You are normally a tenant next to other tenant
 
 Independent components, each with failure probability `p`. The probability that a given component survives is `1 − p`. The probability that **all** `n` survive is `(1 − p)^n`. The probability that **at least one** fails is
 
-\[
+$$
 1 - (1 - p)^n
-\]
+$$
 
 (The spoken formula drops a pair of parentheses; the arithmetic that follows matches this expression.)
 
@@ -225,8 +225,8 @@ With `p = 0.03`:
 
 | `n` | Chance that something fails |
 | --- | --------------------------- |
-| 10 | \(1 - 0.97^{10} \approx 0.26\) → **26%** |
-| 100 | \(1 - 0.97^{100} \approx 0.95\) → **95%** |
+| 10 | $1 - 0.97^{10} \approx 0.26$ → **26%** |
+| 100 | $1 - 0.97^{100} \approx 0.95$ → **95%** |
 
 Clouds have thousands or hundreds of thousands of components. Even if each is far more reliable than 3%, something is always failing. The software has to detect it and recover, not assume a fault-free cluster.
 
@@ -302,7 +302,7 @@ The 10th-edition textbook’s distributed-systems chapter makes the same connect
 3. **Heterogeneous toy shop, orders increasing.** Profile which toys (request types) are arriving and what resources they need, **then** add those specific processes, servers, and storage. Idle workers of the wrong specialty do not absorb the surge.
 4. **How long can homogeneous scale-out continue?** Until one manager cannot watch more resources, or the shop cannot physically hold more people and stock. Refusing to outsource makes the ceiling lower. In a data center the analogues are floor space and power, operational complexity, and insisting on your own software stack.
 5. **Map the NIST excerpt onto the four requirements.** Elastic: on-demand network access, shared pool, rapid provisioning. API-based: ubiquitous availability. Professionally managed: minimal management effort. Pricing: **no phrase in the excerpt** — leave that box empty.
-6. **Failure probability, `p = 0.03` per component.** Use \(1 - (1 - p)^n\). **10 components → 26%. 100 components → 95%.**
+6. **Failure probability, `p = 0.03` per component.** Use $1 - (1 - p)^n$. **10 components → 26%. 100 components → 95%.**
 7. **Lesson review.** Open reflection. No keyed answer.
 
 ### References

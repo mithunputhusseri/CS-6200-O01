@@ -118,12 +118,12 @@ User programs never see real physical addresses. Separating logical and physical
 
 Each process occupies **one contiguous** region of physical memory. OS keeps a table of free **holes**.
 
-When a request of size \(n\) arrives, pick a hole with:
+When a request of size $n$ arrives, pick a hole with:
 
 | Policy | Rule | Tradeoff |
 | ------ | ---- | -------- |
-| **First-fit** | First hole ≥ \(n\) | Fast; leaves leftover fragments early |
-| **Best-fit** | Smallest hole ≥ \(n\) | Less waste per alloc; many tiny leftover holes |
+| **First-fit** | First hole ≥ $n$ | Fast; leaves leftover fragments early |
+| **Best-fit** | Smallest hole ≥ $n$ | Less waste per alloc; many tiny leftover holes |
 | **Worst-fit** | Largest hole | Leaves larger leftovers; usually poorer in practice |
 
 ```mermaid
@@ -241,9 +241,9 @@ Multiple processes can map the **same** physical frames (shared libraries, IPC s
 
 Example (32-bit, 4 KB pages, 4-byte PTE):
 
-\[
+$$
 \frac{2^{32}}{2^{12}} = 2^{20} \text{ pages} \times 4\text{ B} = 4\text{ MB page table per process}
-\]
+$$
 
 Processes rarely use the entire 4 GB VA space → waste. 64-bit makes a single flat table impossible.
 
@@ -327,9 +327,9 @@ flowchart TD
 
 Effective access time (textbook form):
 
-\[
+$$
 \text{EAT} = (\text{TLB hit ratio})\cdot(t_{\text{mem}}) + (1-\text{hit})\cdot(t_{\text{walk}} + t_{\text{mem}})
-\]
+$$
 
 High hit rates come from **temporal** and **spatial** locality. Context switch may flush or tag TLB entries (ASID / PCID) to avoid full flushes.
 
@@ -380,7 +380,7 @@ flowchart LR
 
 ## 7. Page Size Tradeoffs (Lecture + Silberschatz §10.9)
 
-Offset bits determine page size: \(2^{\text{offset bits}}\) bytes  
+Offset bits determine page size: $2^{\text{offset bits}}$ bytes  
 (e.g. 10-bit offset → 1 KB; 12-bit → 4 KB common).
 
 | Larger pages | Smaller pages |
@@ -408,7 +408,7 @@ Internal fragmentation sketch (avg ≈ ½ page wasted per last page of a region)
 
 ### 8.1 Buddy Allocator
 
-Start with a large \(2^k\) block; recursively split into buddies until the smallest \(2^j\) that fits the request. On free, merge with buddy if free.
+Start with a large $2^k$ block; recursively split into buddies until the smallest $2^j$ that fits the request. On free, merge with buddy if free.
 
 ```text
   1M
@@ -431,7 +431,7 @@ flowchart TB
 
 | Pros | Cons |
 | ---- | ---- |
-| Fast split/merge; good coalescing | \(2^x\) sizes → **internal** fragmentation |
+| Fast split/merge; good coalescing | $2^x$ sizes → **internal** fragmentation |
 
 ### 8.2 Slab Allocator
 
@@ -487,11 +487,11 @@ After swap-in, **PFN may differ** from any previous residency.
 
 Never bring a page until faulted. First-reference storm → many faults at start (**prepaging** can help).
 
-\[
+$$
 \text{EAT} \approx (1-p)\,t_{\text{mem}} + p\cdot t_{\text{fault}}
-\]
+$$
 
-Even a tiny fault probability \(p\) dominates if \(t_{\text{fault}}\) includes disk (~ms).
+Even a tiny fault probability $p$ dominates if $t_{\text{fault}}$ includes disk (~ms).
 
 ---
 
@@ -627,13 +627,13 @@ flowchart LR
 
 ### 11.3 Working-Set Model
 
-Locality → process actively uses a **working set** \(W(t,\Delta)\) = pages touched in the last \(\Delta\) references.
+Locality → process actively uses a **working set** $W(t,\Delta)$ = pages touched in the last $\Delta$ references.
 
-\[
+$$
 D = \sum_i |WSS_i|
-\]
+$$
 
-- If \(D >\) available frames → thrashing risk → **suspend** some processes  
+- If $D >$ available frames → thrashing risk → **suspend** some processes  
 - Else allocate each process ≥ its WSS  
 
 **Page-Fault Frequency (PFF):** if fault rate too high → give more frames; too low → take frames away.
