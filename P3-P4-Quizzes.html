@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 6200 — P3 &amp; P4 Lecture Quizzes</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --ink: #1f2328; --muted: #5b636d;
+    --line: #e2e4e8; --accent: #2f5fb3; --ans-bg: #f0f6ee; --ans-line: #3f8a4a;
+    --code-bg: #f1f2f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --card: #1f2228; --ink: #e6e8eb; --muted: #9aa3ad;
+      --line: #30343b; --accent: #7fa6ef; --ans-bg: #1d2a20; --ans-line: #5fb36c;
+      --code-bg: #2a2e35;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  .layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1200px; margin: 0 auto; }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 24px 16px; border-right: 1px solid var(--line); }
+  nav h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+  nav a { display: block; color: var(--ink); text-decoration: none; padding: 4px 8px; border-radius: 6px; font-size: 14px; }
+  nav a:hover { background: var(--line); }
+  nav a span { color: var(--muted); font-size: 12px; }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  header h1 { margin: 0 0 4px; font-size: 28px; }
+  header p { margin: 0 0 16px; color: var(--muted); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  button { font: inherit; font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  section.lesson { margin-top: 40px; }
+  section.lesson > h2 { font-size: 22px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 16px; }
+  section.lesson > h2 small { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .quiz { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  .quiz h3 { margin: 0 0 8px; font-size: 17px; }
+  .quiz h3 .num { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+  .quiz p { margin: 6px 0; }
+  .quiz ul, .quiz ol { margin: 6px 0; padding-left: 22px; }
+  .tag { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 1px 7px; border-radius: 10px; background: var(--code-bg); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; user-select: none; }
+  .answer { margin-top: 8px; background: var(--ans-bg); border-left: 4px solid var(--ans-line); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+  .answer .final { font-weight: 700; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  .note { color: var(--muted); font-size: 14px; font-style: italic; }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 20px; }
+  }
+  @media print {
+    nav, .controls { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    details > *:not(summary) { display: block !important; }
+    .quiz { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h2>Part 3</h2>
+  <a href="#p3l1">P3L1 Scheduling <span>(5)</span></a>
+  <a href="#p3l2">P3L2 Memory Management <span>(4)</span></a>
+  <a href="#p3l3">P3L3 IPC <span>(2)</span></a>
+  <a href="#p3l4">P3L4 Synchronization <span>(6)</span></a>
+  <a href="#p3l5">P3L5 I/O Management <span>(6)</span></a>
+  <a href="#p3l6">P3L6 Virtualization <span>(8)</span></a>
+  <h2>Part 4</h2>
+  <a href="#p4l1">P4L1 RPC <span>(4)</span></a>
+  <a href="#p4l2">P4L2 Distributed File Systems <span>(5)</span></a>
+  <a href="#p4l3">P4L3 Distributed Shared Memory <span>(7)</span></a>
+  <a href="#p4l4">P4L4 Datacenter Technologies <span>(6)</span></a>
+</nav>
+
+<main>
+<header>
+  <h1>CS 6200 — P3 &amp; P4 Lecture Quizzes</h1>
+  <p>Every in-lecture quiz from Parts 3 and 4, with the solutions given in the lectures. Click an answer to reveal it. The end-of-lesson "Lesson Review Question" (a feedback prompt, not a quiz) is left out.</p>
+</header>
+<div class="controls">
+  <button onclick="toggleAll(true)">Show all answers</button>
+  <button onclick="toggleAll(false)">Hide all answers</button>
+</div>
+
+<!-- ======================= P3L1 ======================= -->
+<section class="lesson" id="p3l1">
+<h2>P3L1 — Scheduling <small>5 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>SJF Performance <span class="num">#233–234</span></h3>
+  <p>Shortest Job First (SJF) schedules three tasks with no preemption (run to completion). Execution times: T1 = 1 s, T2 = 10 s, T3 = 1 s. All arrive at time 0.</p>
+  <p>Calculate the <b>throughput</b>, <b>average completion time</b>, and <b>average wait time</b>.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>Execution order: T1 → T3 → T2 (or T3 → T1 → T2).</p>
+    <ul>
+      <li><span class="final">Throughput = 3 / 12 = 0.25 tasks/s</span> (same as FCFS)</li>
+      <li><span class="final">Avg. completion time = (1 + 2 + 12) / 3 = 5 s</span> (FCFS gave 8 s)</li>
+      <li><span class="final">Avg. wait time = (0 + 1 + 2) / 3 = 1 s</span> (FCFS gave 4 s)</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Preemptive Scheduling <span class="num">#237–238</span></h3>
+  <p>An OS scheduler uses a priority-based algorithm with preemption. Priority: P3 &lt; P2 &lt; P1 (T1 is highest). Give the finishing time of each task.</p>
+  <table>
+    <tr><th>Task</th><th>Arrival time</th><th>Exec time</th><th>Priority</th></tr>
+    <tr><td>T1</td><td>5</td><td>3</td><td>P1 (highest)</td></tr>
+    <tr><td>T2</td><td>3</td><td>4</td><td>P2</td></tr>
+    <tr><td>T3</td><td>0</td><td>4</td><td>P3 (lowest)</td></tr>
+  </table>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>T3 runs 0–3; T2 preempts it and runs 3–5; T1 preempts T2 and runs 5–8; T2 finishes 8–10; T3 finishes its last second 10–11.</p>
+    <p class="final">T1 = 8 s, T2 = 10 s, T3 = 11 s</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Timeslice <span class="num">#246–247</span></h3>
+  <p>Single CPU. 10 I/O-bound tasks and 1 CPU-bound task. I/O-bound tasks issue an I/O every 1 ms of CPU time; each I/O takes 10 ms. Context switch overhead = 0.1 ms. All tasks are long-running.</p>
+  <p>What is the CPU utilization for round robin with a timeslice of <b>1 ms</b>? With <b>10 ms</b>? Round to the nearest percent.</p>
+  <p class="note">Formula: CPU utilization = useful CPU time / (useful CPU time + context-switch overhead)</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>1 ms timeslice:</b> every 1 ms of work costs a 0.1 ms switch → 1 / 1.1 = <span class="final">91%</span></li>
+      <li><b>10 ms timeslice:</b> 10 I/O tasks × 1 ms + CPU task 10 ms = 20 ms useful; total = 10 × 1.1 + 10.1 = 21.1 ms → 20 / 21.1 ≈ <span class="final">95%</span></li>
+    </ul>
+    <p>A longer timeslice (which favors the CPU-bound task) is better for CPU utilization. For I/O device utilization, a shorter timeslice is better.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Linux Schedulers <span class="num">#251–252</span></h3>
+  <p>What was the main reason the Linux O(1) scheduler was replaced by CFS?</p>
+  <ol type="a">
+    <li>Scheduling tasks under high load took an unpredictable amount of time</li>
+    <li>Low-priority tasks could wait indefinitely and starve</li>
+    <li>Interactive tasks could wait unpredictable amounts of time to be scheduled</li>
+  </ol>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">(c) Interactive tasks could wait unpredictable amounts of time.</p>
+    <p>(a) is false: O(1) took constant time regardless of load. (b) could happen but wasn't the main reason. With the active/expired lists, a task moved to the expired list had to wait until all tasks on the active list used up their quantum. Workloads were becoming more interactive and needed predictability, which CFS provides.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>CPI Experiment (self-check) <span class="num">#258, 260</span></h3>
+  <p>Given Fedorova's results from mixing tasks with different CPI (cycles per instruction) values on hardware-multithreaded cores, what do they tell us about using CPI as a scheduling metric?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>In theory, mixing tasks with different CPIs on each core (cases a, b) gives high IPC; grouping similar CPIs (c, d) causes pipeline contention on some cores and wasted cycles on others. <b>But</b> real benchmark workloads have CPI values clustered close together, not spread out like the synthetic 1, 6, 11, 16.</p>
+    <p class="final">So CPI is not a useful scheduling metric in practice.</p>
+    <p>Takeaways: SMT resource contention, using hardware counters to characterize workloads, and designing schedulers aware of resource contention (pipeline, caches, especially the last-level cache) rather than just load balancing.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P3L2 ======================= -->
+<section class="lesson" id="p3l2">
+<h2>P3L2 — Memory Management <small>4 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>Multi-Level Page Table <span class="num">#272–273</span></h3>
+  <p>A process uses 12-bit addresses. Only the first 2 KB and the last 1 KB of its address space are allocated and used.</p>
+  <ul>
+    <li>Format 1 (single level): <code>[ VPN 6 bits | offset 6 bits ]</code></li>
+    <li>Format 2 (two level): <code>[ P1 2 bits | P2 4 bits | offset 6 bits ]</code></li>
+  </ul>
+  <p>How many page table entries are in the single-level table? How many entries are needed for the inner page tables of the 2-level table?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>Page size = 2<sup>6</sup> = 64 B.</p>
+    <ul>
+      <li><b>Single level:</b> 2<sup>6</sup> = <span class="final">64 entries</span></li>
+      <li><b>Two level:</b> each outer entry covers 2<sup>4+6</sup> = 1 KB. Only 3 of the 4 KB regions are used, so one inner table isn't needed. Each inner table has 2<sup>4</sup> = 16 entries → 3 × 16 = <span class="final">48 entries</span> (a 25% reduction)</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Page Table Size <span class="num">#278–279</span></h3>
+  <p>On a 12-bit architecture with a single-level page table, how many entries are in the page table if the page size is <b>32 bytes</b>? What if it's <b>512 bytes</b>?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>32 B pages:</b> 5-bit offset → 7-bit VPN → 2<sup>7</sup> = <span class="final">128 entries</span></li>
+      <li><b>512 B pages:</b> 9-bit offset → 3-bit VPN → 2<sup>3</sup> = <span class="final">8 entries</span></li>
+    </ul>
+    <p>Larger pages mean smaller page tables.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Least Recently Used (LRU) <span class="num">#285–286</span></h3>
+  <p>An array has 11 page-sized entries, all accessed one after another in a loop. The system has 10 pages of physical memory. What percentage of page accesses will need to be demand paged using LRU? Round to the nearest percent.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">100%</p>
+    <p>After pages 1–10 are loaded, accessing page 11 evicts page 1 (the LRU page), which is exactly the next page needed. That evicts page 2, which is needed next, and so on. Every access misses. This pathological case shows why OSs support configurable replacement policies.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Checkpointing <span class="num">#289–290</span></h3>
+  <p>Complete the statement: "The more frequently you checkpoint, …"</p>
+  <ol type="a">
+    <li>the more state you will checkpoint</li>
+    <li>the higher the overheads of the checkpointing process</li>
+    <li>the faster you will be able to recover from a fault</li>
+    <li>all of the above</li>
+  </ol>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">(d) All of the above.</p>
+    <p>Frequent checkpoints mean less re-execution after a fault (faster recovery) but more overhead. They also capture more state: with infrequent checkpoints, repeated writes to the same page show up as a single dirty page, which amortizes the cost.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P3L3 ======================= -->
+<section class="lesson" id="p3l3">
+<h2>P3L3 — Inter-Process Communication <small>2 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>IPC Comparison <span class="num">#300–301</span></h3>
+  <p>Which performs better for IPC: message passing, a shared memory-based API, or neither (it depends)?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">It depends.</p>
+    <p>Message passing needs multiple copies of data between processes and the kernel. Shared memory has the cost of the kernel setting up mappings between the processes' address spaces and the shared pages. Both have overheads.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Message Queue <span class="num">#309–310</span></h3>
+  <p>Name the Linux system call (one word) for message queues used to:</p>
+  <ol>
+    <li>Send a message to a message queue</li>
+    <li>Receive messages from a message queue</li>
+    <li>Perform a message control operation</li>
+    <li>Get a message identifier</li>
+  </ol>
+  <details><summary>Show answer</summary><div class="answer">
+    <ol>
+      <li><code>msgsnd</code></li>
+      <li><code>msgrcv</code></li>
+      <li><code>msgctl</code></li>
+      <li><code>msgget</code></li>
+    </ol>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P3L4 ======================= -->
+<section class="lesson" id="p3l4">
+<h2>P3L4 — Synchronization Constructs <small>6 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>Mutex via Semaphore <span class="num">#324–325</span></h3>
+  <p>Complete the arguments of <code>sem_init(&amp;sem, ?, ?)</code> so the semaphore behaves exactly like a mutex used by threads within a single process.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final"><code>sem_init(&amp;sem, 0, 1)</code></p>
+    <p><code>pshared = 0</code> (not shared between processes) and initial count = 1. <code>sem_wait</code> decrements the count so only one thread enters the critical section; <code>sem_post</code> increments it, like unlocking a mutex.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Spinlock Quiz 1 <span class="num">#331–332</span></h3>
+  <pre><code>spinlock_lock(lock):           // lock: 0 = free, 1 = busy
+  spin:
+    if (lock == free) { lock = busy; }
+    else { goto spin; }
+
+spinlock_unlock(lock):
+    lock = free;</code></pre>
+  <p>Does this implementation correctly guarantee mutual exclusion? Is it efficient?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Not correct and not efficient.</p>
+    <p>Inefficient: the <code>goto spin</code> loop burns CPU. Incorrect: multiple threads can see <code>lock == free</code> at the same time and all set it to busy, so several end up in the critical section.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Spinlock Quiz 2 <span class="num">#333–334</span></h3>
+  <pre><code>spinlock_lock(lock):
+    while (lock == busy);   // spin
+    lock = busy;</code></pre>
+  <p>Is this version correct (guarantees mutual exclusion)? Is it efficient?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Still not correct and not efficient.</p>
+    <p>Spinning still wastes CPU. When the lock is freed, several threads can exit the loop and set it to busy at once. No purely software check-then-set can prevent this race: we need hardware atomic instructions.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Conflicting Metrics <span class="num">#341–342</span></h3>
+  <p>Spinlock performance goals: (1) reduce latency, (2) reduce waiting time (delay), (3) reduce contention. Which goals conflict? Check all that apply:</p>
+  <ul><li>1 conflicts with 2</li><li>1 conflicts with 3</li><li>2 conflicts with 3</li></ul>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">1 conflicts with 3, and 2 conflicts with 3.</p>
+    <p>(1) Low latency means doing the atomic operation immediately, which adds contention. (2) Low delay means spinning continuously to notice a release right away, which also adds contention. Whether 1 and 2 conflict depends on the algorithm, so it's not marked.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Test-and-Test-and-Set Spinlock <span class="num">#345–346</span></h3>
+  <p>In an SMP system with N processors, what is the complexity of memory contention (relative to N) when a test-and-test-and-set lock is freed, with (a) write-update and (b) write-invalidate cache coherence?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>Write-update:</b> <span class="final">O(N)</span>. All processors see the release immediately and each issues one <code>test_and_set</code>.</li>
+      <li><b>Write-invalidate:</b> <span class="final">O(N²)</span>. All caches are invalidated on release. Processors that re-read before anyone sets the lock all try <code>test_and_set</code>; only one succeeds, but each one invalidates everybody's caches again, including processors that were spinning on a busy value.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Queueing Lock Array <span class="num">#351–352</span></h3>
+  <p>Using Anderson's queueing spinlock, where each array element is either has-lock (0) or must-wait (1), on a system with 32 CPUs, how large is the array? Options: 32 bits, 32 bytes, or neither.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Neither.</p>
+    <p>Each element must be in its own cache line, so the size is 32 × cache line size (e.g. 32 × 64 B with 64-byte lines).</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P3L5 ======================= -->
+<section class="lesson" id="p3l5">
+<h2>P3L5 — I/O Management <small>6 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>I/O Devices <span class="num">#360–361</span></h3>
+  <p>For each device, is it typically used for input, output, or both? Keyboard, speaker, display, hard disk drive, microphone, network interface card (NIC), flash card.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>Input:</b> keyboard, microphone</li>
+      <li><b>Output:</b> speaker, display</li>
+      <li><b>Both:</b> hard disk drive, NIC, flash card</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>I/O Devices as Files <span class="num">#366–367</span></h3>
+  <p>What operation do these three Linux commands perform?</p>
+  <pre><code>cp file &gt; /dev/lp0
+cat file &gt; /dev/lp0
+echo "Hello, world" &gt; /dev/lp0</code></pre>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">They all print something to the lp0 printer device.</p>
+    <p><code>lp</code> = line printer; <code>0</code> = the first line printer the system found.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Pseudo Devices <span class="num">#368–369</span></h3>
+  <p>Give the full path of the pseudo device that:</p>
+  <ol><li>accepts and discards all output, producing nothing</li><li>produces a variable-length string of pseudo-random numbers</li></ol>
+  <details><summary>Show answer</summary><div class="answer">
+    <ol><li><code>/dev/null</code></li><li><code>/dev/random</code> (also the more robust <code>/dev/urandom</code>)</li></ol>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Looking at /dev <span class="num">#370–371</span> <span class="tag">exploratory</span></h3>
+  <p>Run <code>ls -la /dev</code> in a Linux environment. List at least five device names you see.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>Examples: <code>hda</code>/<code>sda</code> (hard drives, SSDs, CD-ROMs), <code>tty*</code> (terminal stations, used to pipe output to/from terminals), <code>null</code>, <code>lp</code> (printer), <code>zero</code>, <code>random</code>, and many more.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>DMA vs. PIO <span class="num">#375–376</span></h3>
+  <p>Hypothetical system: a store instruction to a device register costs 1 cycle; configuring the DMA controller costs 5 cycles. The PCI bus is 8 bytes wide. All devices support both DMA and programmed I/O. Which method is best for (a) a keyboard and (b) a NIC? Options: PIO, DMA, depends.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>Keyboard:</b> <span class="final">PIO</span>. Each keystroke transfers little data; one or two stores are cheaper than setting up DMA.</li>
+      <li><b>NIC:</b> <span class="final">Depends</span> on the data size. Small packets needing fewer than 5 stores → PIO. Larger transfers → DMA.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>inode <span class="num">#389–390</span></h3>
+  <p>An inode has 12 direct block pointers plus one single-indirect, one double-indirect and one triple-indirect pointer. Every pointer is 4 bytes.</p>
+  <ul><li>With 1 KB disk blocks, what is the maximum file size (nearest GB)?</li><li>With 8 KB disk blocks, what is the maximum file size (nearest TB)?</li></ul>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>1 KB blocks:</b> 1 KB / 4 B = 256 pointers per block → (12 + 256 + 256² + 256³) × 1 KB ≈ <span class="final">16 GB</span></li>
+      <li><b>8 KB blocks:</b> 8 KB / 4 B = 2K pointers per block → (12 + 2K + 2K² + 2K³) × 8 KB ≈ <span class="final">64 TB</span></li>
+    </ul>
+    <p>Only an 8× larger block gives a much larger maximum file size, because of the non-linear (indirect) structure.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P3L6 ======================= -->
+<section class="lesson" id="p3l6">
+<h2>P3L6 — Virtualization <small>8 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>Virtualization Technologies <span class="num">#398–399</span></h3>
+  <p>Based on Popek and Goldberg's classical definition, which are virtualization technologies? VirtualBox, Java Virtual Machine, Virtual GameBoy. Check all that apply.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Only VirtualBox.</p>
+    <p>A VM is "an efficient, isolated duplicate of the real machine." The JVM is a language runtime very different from the physical machine. Virtual GameBoy emulates different hardware. VirtualBox exposes hardware identical or very similar to the real platform.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Benefits of Virtualization 1 <span class="num">#401–402</span></h3>
+  <p>If virtualization has existed since the 1960s, why wasn't it used everywhere? Check all that apply: virtualization was not efficient; everyone used Microsoft Windows; mainframes were not ubiquitous; other hardware was cheap.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Mainframes were not ubiquitous, and other hardware was cheap.</p>
+    <p>Most companies ran affordable x86 servers, and buying another machine was simpler than making several OSs coexist on one.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Benefits of Virtualization 2 <span class="num">#403–404</span></h3>
+  <p>What changed to make virtualization important? Check all that apply: servers were underutilized; data centers were becoming too large; companies had to hire more sysadmins; companies were paying high utility bills to run and cool servers.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">All of them.</p>
+    <p>Utilization was around 10–20%, data centers grew huge, needed more admins, and cost a lot to power and cool. About 70% of IT budgets went to operating expenses, so consolidating workloads with virtualization became attractive.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Bare Metal or Hosted <span class="num">#407–408</span></h3>
+  <p>Mark each product as hypervisor-based (HV, bare-metal) or host-OS-based (OS): KVM, Fusion, VirtualBox, VMware Player, VMware ESX, Citrix XenServer, Microsoft Hyper-V.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>HV (bare-metal):</b> VMware ESX, Citrix XenServer, Microsoft Hyper-V</li>
+      <li><b>OS (hosted):</b> KVM, Fusion, VirtualBox, VMware Player</li>
+    </ul>
+    <p>Note: in KVM, the host OS loads a module to take on a hypervisor-like role, and the rest of the OS acts like a privileged partition.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Virtualization Requirements <span class="num">#409–410</span></h3>
+  <p>Which are virtualization requirements? Check all that apply:</p>
+  <ul>
+    <li>Present a virtual platform interface to the guest VMs</li>
+    <li>Provide isolation across guest VMs</li>
+    <li>Protect the guest OS from the applications running in the VM</li>
+    <li>Protect the hypervisor/VMM from the guest OS</li>
+  </ul>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">All of them.</p>
+    <p>The VMM must virtualize CPU, memory and devices; isolate VMs (via preemption and MMU support); keep separate protection levels for guest apps and the guest OS; and run at a different protection level from the guest OS so a faulty guest can't bring down the hypervisor.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Problematic Instructions <span class="num">#414–415</span></h3>
+  <p>On early x86, the privileged flags register was accessed with <code>POPF</code>/<code>PUSHF</code>, which fail silently if not run in ring 0 (where the hypervisor is). What can result?</p>
+  <ol type="a">
+    <li>The guest VM can't request interrupts to be enabled</li>
+    <li>The guest VM can't request interrupts to be disabled</li>
+    <li>The guest VM can't find out the state of the interrupt enable/disable bit</li>
+    <li>All of the above</li>
+  </ol>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">(d) All of the above.</p>
+    <p>All of these need those instructions. Because they fail silently, the guest assumes they worked and may misread other stack data as the register's contents.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Binary Translation and Paravirtualization <span class="num">#418–419</span></h3>
+  <p>Which of these will cause a trap and pass control to the hypervisor for <b>both</b> binary-translated and paravirtualized VMs? (a) Access to a page that's been swapped out; (b) an update to a page table entry.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">(a) Access to a swapped-out page.</p>
+    <p>The hardware MMU faults and passes control to the hypervisor regardless of the approach. (b) isn't always true: it depends on whether the guest OS has write permission on its page tables.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Hardware Virtualization <span class="num">#427–428</span></h3>
+  <p>With hardware support for virtualization, guest VMs can run unmodified and access devices. Is the split device driver model still relevant? Yes or no.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Yes.</p>
+    <p>It consolidates all device-access requests in the service VM, where better decisions and stronger sharing policies can be enforced without relying on the physical device to support the desired sharing behavior.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P4L1 ======================= -->
+<section class="lesson" id="p4l1">
+<h2>P4L1 — Remote Procedure Calls <small>4 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>RPC Failure <span class="num">#447–448</span></h3>
+  <p>An RPC call fails and returns a timeout. What can the RPC runtime conclude was the reason? Options: client packet lost; server packet lost; network link down; server machine down; server process failed; server process overloaded; all of the above; any of the above.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Any of the above.</p>
+    <p>Any one of them could have caused it (or, in theory, all at once). The runtime can't tell which.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>square.x Return Type <span class="num">#455–456</span></h3>
+  <p>For the <code>square.x</code> example, what is the return type of <code>squareproc_1</code> when compiled with (a) <code>rpcgen -C</code> (non-thread-safe) and (b) the thread-safe <code>rpcgen -C -M</code>?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>(a) <code>rpcgen -C</code>:</b> <code>square_out *squareproc_1(square_in *, CLIENT *)</code> → returns <span class="final"><code>square_out *</code></span></li>
+      <li><b>(b) <code>rpcgen -C -M</code>:</b> <code>enum clnt_stat squareproc_1(square_in *, square_out *, CLIENT *)</code> → returns <span class="final"><code>enum clnt_stat</code></span></li>
+    </ul>
+    <p class="note">The lecture shows these answers only on screen; the spoken solution just says the thread-safe and non-thread-safe versions have different prototypes and return types. These are the standard rpcgen outputs.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>XDR Data Types <span class="num">#460–461</span></h3>
+  <p>An RPC routine uses a variable-length integer array of maximum size 5. If the array is full, how many bytes are needed to represent it in a C client on a 32-bit machine?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">28 bytes</p>
+    <p>The generated C struct has <code>len</code> (int, 4 B) + <code>val</code> (pointer, 4 B on 32-bit) + 5 ints × 4 B = 20 B.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>XDR Encoding <span class="num">#465–466</span></h3>
+  <p>Same full 5-element variable-length int array. How many bytes are needed to encode it for transmission from client to server (both 32-bit), excluding headers and protocol information?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">24 bytes</p>
+    <p>4 B for the length + 5 × 4 B for the elements. No pointer is sent and no padding is needed.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P4L2 ======================= -->
+<section class="lesson" id="p4l2">
+<h2>P4L2 — Distributed File Systems <small>5 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>File Caching <span class="num">#479–480</span> <span class="tag">open-ended</span></h3>
+  <p>In a DFS with a single file server and many clients, where can files or file blocks be cached?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ol>
+      <li><b>Client memory</b>, in the buffer cache</li>
+      <li><b>Client local storage</b> (HDD/SSD), which can be faster than going over the network</li>
+      <li><b>Server memory</b>, in the server's buffer cache. Its usefulness depends on how many clients there are and how their requests interleave; heavy interleaving means little locality.</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>DFS Data Structure <span class="num">#482–483</span></h3>
+  <p>A DFS uses server-driven file sharing with session semantics. Which items belong in the server's per-file data structure? Check all that apply: readers, current writer, current writers, version number.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Readers, current writers (plural), and version number.</p>
+    <p>Server-driven means the server pushes invalidations, so it must know the readers and writers. Session semantics allows overlapping sessions, so there can be multiple concurrent writers. A version number tells clients and the server which version each client is working on.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Replication vs. Partitioning <span class="num">#486–487</span></h3>
+  <p>There are 3 servers, each holding 100 files. For a replicated vs. a partitioned DFS: (1) how many total files can be stored? (2) What percentage of files is lost if one machine fails?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <table>
+      <tr><th></th><th>Replicated</th><th>Partitioned</th></tr>
+      <tr><td>Total files</td><td>100</td><td>300</td></tr>
+      <tr><td>Lost on 1 failure</td><td>0%</td><td>33%</td></tr>
+    </table>
+    <p>Partitioning gives scalability and replication gives fault tolerance. Mixing both gives flexibility.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>NFS File Handle <span class="num">#489–490</span></h3>
+  <p>What does it mean when an NFS file handle becomes stale? (a) The file is outdated; (b) the remote server is not responding; (c) the file on the remote server has been removed; (d) the file has been open for too long.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">(c) The file on the remote server has been removed.</p>
+    <p>(a) is a consistency issue, (b) is an RPC/network-layer error, and NFS doesn't use time-limited leases for (d).</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>NFS Cache Consistency <span class="num">#492–493</span></h3>
+  <p>Which file sharing semantics does NFS support through its cache consistency mechanisms? Check all that apply: UNIX, session, periodic, immutable, neither.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Neither.</p>
+    <p>Not immutable (files can be modified) and not UNIX (updates aren't immediately visible). NFS flushes on close and checks on open (session-like) but can also be configured to check periodically mid-session (periodic-like). Depending on configuration it can lean either way, but by default it is purely neither.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P4L3 ======================= -->
+<section class="lesson" id="p4l3">
+<h2>P4L3 — Distributed Shared Memory <small>7 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>Implementing DSM <span class="num">#507–508</span></h3>
+  <p>According to the paper <i>Distributed Shared Memory: Concepts and Systems</i> (hybrid DSM implementations section, p. 76), which task is commonly implemented in software in hybrid (hardware + software) DSM implementations? Options: prefetch pages, address translation, triggering invalidations.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Prefetch pages.</p>
+    <p>Whether prefetching helps depends on the application's access pattern, so it suits software. Address translation and triggering invalidations are well defined and easier to do with hardware support.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>DSM Performance <span class="num">#512–513</span></h3>
+  <p>If access latency is the main concern, which techniques suit your DSM design best? Check all that apply: migration, caching, replication.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Caching and replication.</p>
+    <p>Migration only works for single-reader/single-writer; with multiple readers and writers, pages bounce between nodes and latency increases. Caching and replication put data close to where it's accessed. They can add overhead with many concurrent writers (Sprite disabled caching in that case).</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Consistency Models Quiz 1 <span class="num">#524–525</span></h3>
+  <p>Timeline: P1 writes <code>m1 = x</code>, then <code>m3 = y</code>. P2 reads m1 (sees 0, later x), then reads <code>m3 = y</code>. Is this execution <b>sequentially consistent</b>?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Yes.</p>
+    <p>All updates come from P1, and P2 sees them in P1's order: it sees <code>m3 = y</code> only after seeing <code>m1 = x</code>. It would be a violation only if P2 saw the new m3 while still reading the old m1.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Consistency Models Quiz 2 <span class="num">#526–527</span></h3>
+  <p>Timeline: P1 writes m1 and P2 writes m2 (the two writes are independent). P3 and P4 observe the updates to m1 and m2 in opposite orders. Is the execution (a) sequentially consistent? (b) causally consistent?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul><li>Sequentially consistent: <span class="final">No</span></li><li>Causally consistent: <span class="final">Yes</span></li></ul>
+    <p>The writes to m1 and m2 aren't causally related, so causal consistency lets different processes see them in different orders. Sequential consistency requires every process to see the same order.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Consistency Models Quiz 3 <span class="num">#528–529</span></h3>
+  <p>Timeline: P2 writes <code>m2 = y</code>. P1 reads <code>m2 = y</code>, then writes <code>m3 = z</code>. P3 sees both updates; P4 sees <code>m3 = z</code> but still reads <code>m2 = 0</code>. Is the execution (a) sequentially consistent? (b) causally consistent?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul><li>Sequentially consistent: <span class="final">No</span></li><li>Causally consistent: <span class="final">No</span></li></ul>
+    <p>P3 and P4 disagree on the order, which breaks sequential consistency. And because P1 read <code>m2 = y</code> before writing <code>m3 = z</code>, the writes are causally related, so everyone must see m2's update before m3's. P4 doesn't.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Consistency Models Quiz 4 <span class="num">#530–531</span></h3>
+  <p>Timeline with weak consistency: P1 performs writes followed by a sync. P2 and P3 read the values in different orders but perform no sync operations. Is this execution <b>weakly consistent</b>?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Yes.</p>
+    <p>P2 and P3 never synchronize, and weak consistency makes no ordering guarantees without explicit sync operations.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Consistency Models Quiz 5 <span class="num">#532–533</span></h3>
+  <p>Ignoring the sync operations in Quiz 4, is the rest of the execution <b>causally consistent</b>?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">No.</p>
+    <p>Causal consistency doesn't allow writes from a single processor to be seen in an arbitrary order.</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ======================= P4L4 ======================= -->
+<section class="lesson" id="p4l4">
+<h2>P4L4 — Datacenter Technologies <small>6 quizzes</small></h2>
+
+<div class="quiz">
+  <h3>Data Center Trivia <span class="num">#538–539</span> <span class="tag">just for fun</span></h3>
+  <p>(1) How many datacenters were there worldwide in 2015? (2) How much space (sq ft) did they need?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>Definitive numbers are for 2011: <span class="final">about 510,000 data centers</span> occupying <span class="final">about 285.5 million sq ft</span> (source: datacenterknowledge.com). Newer estimates are much higher and keep changing.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Homogeneous Design <span class="num">#544–545</span> <span class="tag">open-ended</span></h3>
+  <p>In a toy shop where every worker can build any toy (homogeneous architecture), how do you stay balanced as the order rate increases? Hint: "add more of what?"</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Add more of everything: workers (processes), workbenches (servers), and tools/parts (storage/state).</p>
+    <p>No decisions are needed about what the new resources are for, so management is simple.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Heterogeneous Design <span class="num">#546–547</span> <span class="tag">open-ended</span></h3>
+  <p>In a toy shop where each worker builds a specific toy (heterogeneous architecture), how do you stay balanced as the order rate increases?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Add more workers, workbenches and parts, but first profile demand.</p>
+    <p>You need to know which kinds of toys (requests) are in demand and which resources each kind needs before you know what to add. Management is much more complex. Reference: Eric Brewer, <i>Lessons from Giant-Scale Services</i>.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Scale-Out Limitations <span class="num">#548–549</span> <span class="tag">open-ended</span></h3>
+  <p>In the homogeneous toy shop, the manager keeps adding workers, workbenches and parts as orders increase. Until when does this work?</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p class="final">Until the manager can't control any more resources or the shop runs out of physical space.</p>
+    <p>A single manager's attention is limited, the space is limited, and outsourcing isn't an option if the manager only trusts their own workers. Internet services hit the same limits: data center size and management complexity. Cloud computing emerged to address these limits.</p>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Cloud Computing Definitions <span class="num">#555–556</span></h3>
+  <p>NIST (Oct 25, 2011): "Cloud computing is a model for enabling <u>ubiquitous</u>, convenient, <u>on-demand network access</u> to a <u>shared pool</u> of configurable computing resources … that can be <u>rapidly provisioned</u> and released with <u>minimal management effort</u> or service provider interaction."</p>
+  <p>Place the five underlined phrases under the cloud requirements: elastic resources, API-based, manageability, price. Leave a box blank if nothing fits.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <ul>
+      <li><b>Elastic resources:</b> on-demand network access, shared pool, rapidly provisioned</li>
+      <li><b>API-based:</b> ubiquitous</li>
+      <li><b>Manageability:</b> minimal management effort</li>
+      <li><b>Price:</b> <i>(blank)</i>. Nothing in the definition addresses pricing.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="quiz">
+  <h3>Cloud Failure Probability <span class="num">#560–561</span></h3>
+  <p>A hypothetical cloud has N = 10 components, each with a failure probability p = 0.03. What is the probability of a failure somewhere in the system? What if N = 100? Answer as a percentage.</p>
+  <details><summary>Show answer</summary><div class="answer">
+    <p>P(failure somewhere) = 1 − (1 − p)<sup>N</sup></p>
+    <ul>
+      <li><b>N = 10:</b> 1 − 0.97<sup>10</sup> ≈ <span class="final">26%</span></li>
+      <li><b>N = 100:</b> 1 − 0.97<sup>100</sup> ≈ <span class="final">95%</span></li>
+    </ul>
+    <p>At scale, something is always failing, so systems need timeouts, restart/retry, backup, replication, and checkpointing.</p>
+  </div></details>
+</div>
+</section>
+
+</main>
+</div>
+<script>
+  function toggleAll(open) {
+    document.querySelectorAll('details').forEach(d => d.open = open);
+  }
+</script>
+</body>
+</html>
